@@ -1,15 +1,37 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en" translate="no"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Five Dancers, One Mean</title>
-<style>*{box-sizing:border-box}body{margin:0;background:#050819;color:#ffe8b1;text-align:center;font:14px system-ui}canvas{width:100%;max-width:1080px;height:auto;width:min(100vw,max(270px,calc(100vh - 189px)));display:block;margin:auto;cursor:pointer}nav{display:flex;gap:16px;align-items:center;justify-content:center;height:49px}button,select{color:inherit;border:1px solid #64546c;border-radius:22px;background:#0c1131;font:inherit;padding:7px 14px}input{width:min(39vw,330px);accent-color:#ffc470}button,select{cursor:pointer}output{font-variant-numeric:tabular-nums;color:#9fdae1}@media(max-width:530px){nav{gap:5px;font-size:12px}button,select{padding:6px 7px}input{width:25vw}}a{color:#a7ecef}footer{padding:4px 0 10px}#backup{display:none}body.failed nav,body.failed canvas{display:none}body.failed #backup{display:block}#backup img{width:100%;max-width:600px}</style>
+<style>*{box-sizing:border-box}body{margin:0;background:#050819;color:#ffe8b1;text-align:center;font:14px system-ui}#stage,canvas{width:100%;max-width:1080px;height:auto;width:min(100vw,max(270px,calc(100vh - 211px)));display:block;margin:auto;cursor:pointer}nav{display:flex;gap:16px;align-items:center;justify-content:center;height:49px}button,select{color:inherit;border:1px solid #64546c;border-radius:22px;background:#0c1131;font:inherit;padding:7px 14px}input{width:min(39vw,330px);accent-color:#ffc470}button,select{cursor:pointer}output{font-variant-numeric:tabular-nums;color:#9fdae1}@media(max-width:530px){nav{gap:5px;font-size:12px}button,select{padding:6px 7px}input{width:25vw}}a{color:#a7ecef}footer{padding:4px 0 10px}#backup{display:none}body.failed nav,body.failed canvas{display:none}body.failed #backup{display:block}#backup img{width:100%;max-width:600px}#stage{aspect-ratio:1/1;background:radial-gradient(circle,#192252,#0c1131 64%,#050819);isolation:isolate}
+ #stage{overflow:hidden}
+ [hidden]{display:none!important}#state{font-size:12px;color:#b2dce2;display:block;min-height:17px}
+ #state a,footer a{color:#ffe8b1}footer{font-size:13px}
+ body:not(.ready) nav, body:not(.ready) canvas,body:not(.ready) #stage,body.ready #start{display:none}
+ #start{max-width:640px;margin:4vh auto;padding:15px}#start img{width:100%;max-width:450px}
+ </style>
+<div id="start"><h2>Five Dancers, One Mean</h2><p>If the player does not start, use the simple comparison below.</p><a href="https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Compare.html">Compare residuals without JavaScript</a></div>
+<svg id="stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080" role="img" aria-label="Interactive particle animation"></svg>
 <canvas width="1080" height="1080" aria-label="Five dancers perform a repeated phrase. The scale controls their deviations from the mean motion."></canvas>
 <nav><button id="play">Pause</button><input aria-label="Seconds" id="time" type="range" min="0" max="31.999" step=".001" value="0"><output id="clock"></output><button id="reset">Replay</button></nav>
 <nav><label for="scale">Residual size</label><input id="scale" type="range" min="0" max="200" step="1" value="0"><output id="percent">0%</output><button id="auto">Auto</button></nav>
 <nav><button id="compare">Compare</button><select id="rate" aria-label="Playback speed"><option value="1">1× speed</option><option value=".5">0.5×</option><option value=".25">0.25×</option></select>
 <select id="preset" aria-label="Fixed residual size"><option value="">Automatic</option><option value="0">0% · Mean</option><option value="25">25%</option><option value="50">50%</option><option value="100">100% · Simulated</option><option value="200">200% · Doubled</option></select></nav>
-<footer><a id="plain" href="https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Ensemble.gif">Watch the animation only (GIF)</a></footer>
+<footer><span id="state">Waiting for JavaScript · v3</span><a href="?mode=svg">SVG</a> · <a href="?mode=classic">Canvas</a> · <a href="https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Compare.html">Simple comparison</a> · <a id="plain" href="https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Ensemble.gif">Watch the animation only (GIF)</a></footer>
 <div id="backup"><p>Interactive mode could not start. Open the animation above.</p></div>
-<noscript><style>canvas,nav{display:none}</style><p>Enable JavaScript for the interactive controls.</p></noscript>
+<noscript><style>canvas,nav{display:none}#stage{aspect-ratio:1/1;background:radial-gradient(circle,#192252,#0c1131 64%,#050819);isolation:isolate}
+ #stage{overflow:hidden}
+ [hidden]{display:none!important}#state{font-size:12px;color:#b2dce2;display:block;min-height:17px}
+ #state a,footer a{color:#ffe8b1}footer{font-size:13px}
+ body:not(.ready) nav, body:not(.ready) canvas,body:not(.ready) #stage,body.ready #start{display:none}
+ #start{max-width:640px;margin:4vh auto;padding:15px}#start img{width:100%;max-width:450px}
+ </style><p>Enable JavaScript for the interactive controls.</p></noscript>
 <script>
+if(typeof window!=='undefined'){
+ window.addEventListener('error',function(e){
+   var status=document.getElementById('state')
+   if(status)status.textContent='v3 · '+(e.message||'Unable to start')+' (line '+e.lineno+')'
+ })
+ document.getElementById('state').textContent='Starting animation · v3'
+}
+
 const {PI,cos,sin,sqrt,abs,min,max,floor}=Math,T=2*PI
 let seed=123
 const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
@@ -147,62 +169,65 @@ function draw(t,dot,text,manual=null){
  text('Merry Christmas',540,943,109,0,ending)
  text('F R O M   K O R E A   T O   S T A T A L I S T',540,1009,20,3,ending)
 }
-// WebKit path. Accumulate light directly into one RGBA buffer.
-function bitmap(c){
- const size=756,scale=size/1080
- c.canvas.width=c.canvas.height=size
- const image=c.createImageData(size,size),pixels=image.data
- const base=new Uint8ClampedArray(pixels.length)
- for(let y=0,i=0;y<size;y++)for(let x=0;x<size;x++){
-   const u=(x/scale-540)/665,v=(y/scale-580)/665
-   const f=min(1,sqrt(u*u+v*v))
-   const a=max(0,1-f/.66),b=max(0,(f-.66)/.34)
-   base[i++]=12+13*a-7*b;base[i++]=17+17*a-9*b;base[i++]=49+33*a-24*b;base[i++]=255
+// A few SVG paths per colour instead of one DOM element for every point.
+function vector(host){
+ const ns='http://www.w3.org/2000/svg'
+ const layers=[],labels=[]
+ function add(tag){
+   const node=document.createElementNS(ns,tag)
+   host.appendChild(node)
+   return node
  }
- const rgb=colors.map(x=>x.slice(1).match(/../g).map(h=>parseInt(h,16)))
- const brushes=Array.from({length:20},(_,i)=>{
-   const radius=(i+1)*scale/4,points=[]
-   for(let y=-14;y<=14;y++)for(let x=-14;x<=14;x++){
-     const u=sqrt(x*x+y*y)/(4*radius)
-     if(u<1)points.push((size*y+x)*4,u<.22?.97:u<.32?.93-.72*(u-.22)/.1:.21*(1-u)/.68)
-   }
-   return new Float64Array(points)
- })
- function spot(x,y,r,k,a){
-   if(a<=.002||x<0||x>=1080||y<0||y>=1080)return
-   const ix=Math.round(x*scale),iy=Math.round(y*scale)
-   const brush=brushes[min(19,max(0,Math.round(r*4)-1))]
-   const color=rgb[k],start=4*(iy*size+ix)
-   for(let i=0;i<brush.length;i+=2){
-     const z=start+brush[i],v=a*brush[i+1]
-     if(z<0||z>=pixels.length)continue
-     if((ix<15||ix>size-16)&&abs((z/4)%size-ix)>15)continue
-     pixels[z]+=v*color[0];pixels[z+1]+=v*color[1];pixels[z+2]+=v*color[2]
-   }
+ const tones=[.20,.49,.78,1]
+ for(let i=0;i<colors.length*8;i++){
+   const path=add('path')
+   path.setAttribute('fill','none')
+   path.setAttribute('stroke',colors[floor(i/8)])
+   path.setAttribute('stroke-linecap','round')
+   path.setAttribute('stroke-width',i%8<4?'2.4':'4.7')
+   path.setAttribute('opacity',tones[i%4])
+   layers.push(path)
  }
- c.setTransform(scale,0,0,scale,0,0)
- return function(t,manual){
-   const labels=[]
-   pixels.set(base)
-   draw(t,spot,(...args)=>labels.push(args),manual)
-   c.putImageData(image,0,0)
-   for(const [s,x,y,font,k,a] of labels){
-     c.globalAlpha=min(1,max(0,a));c.fillStyle=colors[k];c.textAlign='center'
-     c.font=font+'px '+(font>100?'"Snell Roundhand",cursive':'Georgia,serif')
-     c.fillText(s,x,y,975)
-   }
+ let chunks,count
+ function dot(x,y,r,k,a){
+   if(a<.012||x<0||x>1080||y<0||y>1080)return
+   const i=k*8+(r>=1.56?4:0)+(a<.17?0:a<.36?1:a<.58?2:3)
+   chunks[i]+='M'+Math.round(x)+' '+Math.round(y)+'h.45'
+ }
+ function text(s,x,y,size,k,a){
+   if(a<=.002)return
+   let v=labels[count]
+   if(!v){v=add('text');labels.push(v);v.setAttribute('text-anchor','middle')}
+   count++
+   v.setAttribute('x',x);v.setAttribute('y',y)
+   v.setAttribute('font-size',size>100?size*.91:size);v.setAttribute('font-family',size>100?'Snell Roundhand, cursive':'Georgia, serif')
+   v.setAttribute('fill',colors[k]);v.setAttribute('opacity',a)
+   v.textContent=s
+ }
+ return function(t,m){
+   chunks=layers.map(()=>'');count=0
+   draw(t,dot,text,m)
+   for(let i=0;i<layers.length;i++)layers[i].setAttribute('d',chunks[i]||'M0 0')
+   for(let i=count;i<labels.length;i++)labels[i].textContent=''
  }
 }
-
 function browser(){
- const canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),slider=document.querySelector('#time'),btn=document.querySelector('#play')
+ const nextFrame=typeof requestAnimationFrame==='function'?function(fn){requestAnimationFrame(fn)}:function(fn){setTimeout(function(){fn(performance.now())},50)}
+ const slider=document.querySelector('#time'),btn=document.querySelector('#play')
  const agent=typeof navigator==='undefined'?'':navigator.userAgent
  const params=typeof location==='undefined'?'':location.search
  const webkit=/AppleWebKit/i.test(agent)&&(!/Chrome|Chromium|Edg\//.test(agent)||/iPhone|iPad/.test(agent))
+ const useSVG=params.includes('mode=svg')||(webkit&&!params.includes('mode=classic'))
+ const canvas=document.querySelector(useSVG?'#stage':'canvas')
+ const other=document.querySelector(useSVG?'canvas':'#stage')
+ other.setAttribute('hidden','hidden')
+ other.style.display='none'
+ const status=document.querySelector('#state')
  let paint
- if(params.includes('mode=bitmap')||(webkit&&!params.includes('mode=classic'))){
-   paint=bitmap(c)
+ if(useSVG){
+   paint=vector(canvas)
  }else{
+ const c=canvas.getContext('2d')
  const bg=c.createRadialGradient(540,580,20,540,580,665)
  bg.addColorStop(0,'#192252');bg.addColorStop(.66,'#0c1131');bg.addColorStop(1,'#050819')
  const sprites=colors.map(col=>{
@@ -229,12 +254,12 @@ function browser(){
  }
  function set(on){playing=on;last=performance.now();btn.textContent=on?'Pause':'Play'}
  function loop(now){
-  if(playing&&now-last>=40){
+  if(playing&&now-last>=(useSVG?54:40)){
     time+=(now-last)*Number(rate.value)/1000
     if(time>=32)time%=(manual===null?32:6)
     last=now;render()
   }
-  requestAnimationFrame(loop)
+  nextFrame(loop)
  }
  function fixed(value){
    manual=value===''?null:Number(value)/100
@@ -250,12 +275,16 @@ function browser(){
  canvas.onclick=btn.onclick=()=>set(!playing)
  el('reset').onclick=()=>{time=0;fixed('');set(true)}
  document.onvisibilitychange=()=>{last=performance.now()}
- set(playing);render();requestAnimationFrame(loop)
+ set(playing);render()
+ document.body.className='ready'
+ status.textContent=(useSVG?'SVG':'Canvas')+' · v3'
+ nextFrame(loop)
 }
 if(typeof document!=='undefined'){
  function showBackup(e){
   if(document.body.className==='failed')return
   document.body.className='failed'
+  document.querySelector('#state').textContent='v3 · '+String(e)
   if(typeof location!=='undefined'&&location.protocol==='https:'){
     const img=document.createElement('img')
     img.src=document.getElementById('plain').href

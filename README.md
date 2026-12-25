@@ -8,8 +8,12 @@ Both animations are silent and run in a browser. Use the links below to watch, o
 
 | Part I · Dancing with Residuals | Part II · Five Dancers, One Mean |
 |:---:|:---:|
-| [![Dancer and fitted line](christmas-2026/05-dancing-with-residuals/Dancing_with_Residuals.png)](https://renegade68.github.io/stata-creative-coding/christmas-2026/05-dancing-with-residuals/Regression.html) | [![Five dancers and their signed deviations](christmas-2026/06-five-dancers/Ensemble.png)](https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Ensemble.html) |
-| [Watch Part I](https://renegade68.github.io/stata-creative-coding/christmas-2026/05-dancing-with-residuals/Regression.html) · [residuals.do](christmas-2026/05-dancing-with-residuals/residuals.do) | [Watch Part II](https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Ensemble.html) · [ensemble.do](christmas-2026/06-five-dancers/ensemble.do) · [ensemble.dta](christmas-2026/06-five-dancers/ensemble.dta) |
+| [![Dancer and fitted line](christmas-2026/05-dancing-with-residuals/Dancing_with_Residuals.png)](https://renegade68.github.io/stata-creative-coding/christmas-2026/05-dancing-with-residuals/Regression.html?v=3) | [![Five dancers and their signed deviations](christmas-2026/06-five-dancers/Ensemble.png)](https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Ensemble.html?v=3) |
+| [Watch Part I](https://renegade68.github.io/stata-creative-coding/christmas-2026/05-dancing-with-residuals/Regression.html?v=3) · [residuals.do](christmas-2026/05-dancing-with-residuals/residuals.do) | [Watch Part II](https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Ensemble.html?v=3) · [ensemble.do](christmas-2026/06-five-dancers/ensemble.do) · [ensemble.dta](christmas-2026/06-five-dancers/ensemble.dta) |
+
+[Simple comparison for Part I](https://renegade68.github.io/stata-creative-coding/christmas-2026/05-dancing-with-residuals/Compare.html) · [Simple comparison for Part II](https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Compare.html)
+
+These comparison pages work without JavaScript. Choose a percentage to compare the same data at different residual sizes.
 
 **Part I** — Run `do residuals.do` and open `Regression.html`. Each of the solo dancer’s 2,695 particles has a simulated data pair. Move **Residual size** to 50% to place each point halfway between its original and fitted values at the same x. Stata checks the Mata fit against `regress`. Set `local showplot 1` to see the original plot in Stata.
 
