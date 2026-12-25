@@ -2,12 +2,12 @@
 
 Three Christmas cards from Korea to the Statalist community · December 2026
 
-| 01 · Christmas Tree | 02 · Moonlight in Mata | 03 · Christmas Globe |
+| 01 · Christmas Tree | 02 · Moonlight in Mata | Christmas Globe · Texas |
 |:---:|:---:|:---:|
-| ![A snowy tree under a bright moon](christmas-2026/01-christmas-tree/Merry_Christmas.gif) | ![A puppy turns into a wolf in the moonlight](christmas-2026/02-moonlight-in-mata/Moonlight_Mata.gif) | ![A glass ornament lit by airport connections](christmas-2026/03-christmas-globe/Christmas_card.png) |
-| [Draw the tree](christmas-2026/01-christmas-tree) | [Explore roundoff](christmas-2026/02-moonlight-in-mata) | [Build the globe](christmas-2026/03-christmas-globe) |
+| ![A snowy tree under a bright moon](christmas-2026/01-christmas-tree/Merry_Christmas.gif) | ![A puppy turns into a wolf in the moonlight](christmas-2026/02-moonlight-in-mata/Moonlight_Mata.gif) | ![A glass ornament lit by airport connections](christmas-2026/04-texas-globe/Christmas_card.png) |
+| [Draw the tree](christmas-2026/01-christmas-tree) | [Explore roundoff](christmas-2026/02-moonlight-in-mata) | [Build the globe](christmas-2026/04-texas-globe) |
 
-[View the gallery](https://renegade68.github.io/stata-creative-coding/) · [Turn the Christmas globe](https://renegade68.github.io/stata-creative-coding/christmas-2026/03-christmas-globe/Christmas.html)
+[View the gallery](https://renegade68.github.io/stata-creative-coding/) · [Turn the Christmas globe](https://renegade68.github.io/stata-creative-coding/christmas-2026/04-texas-globe/Christmas.html)
 
 **To view the cards offline**, choose **Code → Download ZIP**, extract the archive and open `index.html` in a browser. Select the globe and drag it to turn the Earth. All three cards work offline.
 
@@ -33,11 +33,18 @@ end
 
 The second expression solves XA = A. The errors depend on scaling and floating-point arithmetic. Either expression can give the smaller error in this example.
 
-### 03 · Christmas Globe
+### Christmas Globe · Two departures
 
-Open `Christmas.html` directly or run `do card.do` to rebuild it from `lights.csv` and `ornament.tpl`. This replaces the HTML file. Stata and Mata prepare the network data. JavaScript and SVG animate the ornament in the browser.
+Choose [Texas](christmas-2026/04-texas-globe) or [the original Incheon edition](christmas-2026/03-christmas-globe). Work inside that folder. Open `Christmas.html` directly or run `do card.do` to rebuild it from `lights.csv` and `ornament.tpl`. This replaces the HTML file. Stata and Mata prepare the network data. JavaScript and SVG animate the ornament in the browser.
 
-Starting at Incheon (ICN), the greeting reaches **109** airports in one hop, **538** more in two and the last **52** in three. We treat the 2014 routes as undirected. Each airport after ICN gets one parent in the preceding layer, giving 699 links for 700 lights. The strongest link in either direction wins, with ties settled by dataset order. The column `source0` counts rows from zero.
+The Texas edition starts with a star over College Station, home of StataCorp. The opening light travels symbolically to Houston (IAH). College Station is outside the 700-airport sample, so the hop count starts at IAH. Incheon is one hop away and gets a second spotlight as Santa passes.
+
+| Starting airport | 1 hop | 2 hops | 3 hops | Including origin |
+|---|---:|---:|---:|---:|
+| Houston (IAH) | 116 | 518 | 65 | 700 |
+| Incheon (ICN) | 109 | 538 | 52 | 700 |
+
+We treat the 2014 routes as undirected. Each airport after the origin gets one parent in the preceding layer, giving 699 links for 700 lights. The strongest link in either direction wins, with ties settled by dataset order. The column `source0` counts rows from zero.
 
 **Optional network rebuild** — Save your work and start a fresh Stata session. With [Thomas U. Grund’s nwcommands](https://nwcommands.org/) installed (tested with 3.62), run `do routes.do` and then `do card.do`. The first command replaces the data and network in memory and overwrites `lights.csv`. It uses a local `airlines.nwdta` if available or downloads the airlines example.
 
