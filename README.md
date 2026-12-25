@@ -7,7 +7,9 @@ Three Christmas cards from Korea to the Statalist community · December 2026
 | ![A snowy tree under a bright moon](christmas-2026/01-christmas-tree/Merry_Christmas.gif) | ![A puppy turns into a wolf in the moonlight](christmas-2026/02-moonlight-in-mata/Moonlight_Mata.gif) | ![A glass ornament lit by airport connections](christmas-2026/03-christmas-globe/Christmas_card.png) |
 | [Draw the tree](christmas-2026/01-christmas-tree) | [Explore roundoff](christmas-2026/02-moonlight-in-mata) | [Build the globe](christmas-2026/03-christmas-globe) |
 
-**To view the cards**, choose **Code → Download ZIP**, extract the archive and open `index.html` in a browser. Select the globe and drag it to turn the Earth. All three cards work offline.
+[View the gallery](https://renegade68.github.io/stata-creative-coding/) · [Turn the Christmas globe](https://renegade68.github.io/stata-creative-coding/christmas-2026/03-christmas-globe/Christmas.html)
+
+**To view the cards offline**, choose **Code → Download ZIP**, extract the archive and open `index.html` in a browser. Select the globe and drag it to turn the Earth. All three cards work offline.
 
 **To make your own copy in Stata**, change the working directory to the corresponding folder under `christmas-2026` and run the entire do-file. The examples use Stata 16 syntax and were tested with Stata/SE 19 on macOS.
 
