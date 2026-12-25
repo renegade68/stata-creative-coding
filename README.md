@@ -1,6 +1,23 @@
 # Stata Creative Coding
 
-Three Christmas cards from Korea to the Statalist community · December 2026
+Christmas cards and interactive experiments from Korea to the Statalist community · December 2026
+
+## Dancing with Residuals
+
+Both animations are silent and run in a browser. Use the links below to watch, or download a single do-file and run it in a writable folder. Stata and Mata generate the data, and JavaScript draws the dancers. Each do-file replaces its corresponding HTML file.
+
+| Part I · Dancing with Residuals | Part II · Five Dancers, One Mean |
+|:---:|:---:|
+| [![Dancer and fitted line](christmas-2026/05-dancing-with-residuals/Dancing_with_Residuals.png)](https://renegade68.github.io/stata-creative-coding/christmas-2026/05-dancing-with-residuals/Regression.html) | [![Five dancers and their signed deviations](christmas-2026/06-five-dancers/Ensemble.png)](https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Ensemble.html) |
+| [Watch Part I](https://renegade68.github.io/stata-creative-coding/christmas-2026/05-dancing-with-residuals/Regression.html) · [residuals.do](christmas-2026/05-dancing-with-residuals/residuals.do) | [Watch Part II](https://renegade68.github.io/stata-creative-coding/christmas-2026/06-five-dancers/Ensemble.html) · [ensemble.do](christmas-2026/06-five-dancers/ensemble.do) · [ensemble.dta](christmas-2026/06-five-dancers/ensemble.dta) |
+
+**Part I** — Run `do residuals.do` and open `Regression.html`. Each of the solo dancer’s 2,695 particles has a simulated data pair. Move **Residual size** to 50% to place each point halfway between its original and fitted values at the same x. Stata checks the Mata fit against `regress`. Set `local showplot 1` to see the original plot in Stata.
+
+**Part II** — Run `do ensemble.do` and open `Ensemble.html`. Select **Compare** to freeze frame 43, then try 0%, 100% and 200%. The animation uses eight simulated movement variables for five dancers at each of 144 frames. Each variable is reconstructed as its frame mean plus the selected multiple of its residual. The bars show the deviation of each right upper arm angle in degrees.
+
+The optional dataset contains 720 rows. The columns prefixed with `mu_` and `e_` hold frame means and residuals. To regenerate the dataset, set `local savedata 1` and run the do-file in a folder without an existing `ensemble.dta`.
+
+## Christmas cards
 
 | 01 · Christmas Tree | 02 · Moonlight in Mata | Christmas Globe · Texas |
 |:---:|:---:|:---:|
@@ -9,7 +26,7 @@ Three Christmas cards from Korea to the Statalist community · December 2026
 
 [View the gallery](https://renegade68.github.io/stata-creative-coding/) · [Turn the Christmas globe](https://renegade68.github.io/stata-creative-coding/christmas-2026/04-texas-globe/Christmas.html)
 
-**To view the cards offline**, choose **Code → Download ZIP**, extract the archive and open `index.html` in a browser. Select the globe and drag it to turn the Earth. All three cards work offline.
+**To view the cards offline**, choose **Code → Download ZIP**, extract the archive and open `index.html` in a browser. Select the globe and drag it to turn the Earth. All the examples work offline.
 
 **To make your own copy in Stata**, change the working directory to the corresponding folder under `christmas-2026` and run the entire do-file. The examples use Stata 16 syntax and were tested with Stata/SE 19 on macOS.
 
